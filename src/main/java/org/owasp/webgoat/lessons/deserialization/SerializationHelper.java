@@ -17,6 +17,7 @@ public class SerializationHelper {
     byte[] data = Base64.getDecoder().decode(s);
     ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(data));
     # FIXME[CWE-502]: Deserialise untrusted data with a safe schema / class allow-list. (OWASP ASVS V5.5.3)
+    // FIXME[CWE-502]: Deserialise untrusted data with a safe schema / class allow-list. (OWASP ASVS V5.5.3)
     Object o = ois.readObject();
     ois.close();
     return o;
