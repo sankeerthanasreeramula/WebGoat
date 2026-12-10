@@ -42,7 +42,7 @@ public class CryptoUtil {
   }
 
   public static String getPrivateKeyInPEM(KeyPair keyPair) {
-    String encodedString = "-----BEGIN PRIVATE KEY-----\n";
+    String encodedString = java.util.Objects.requireNonNull(System.getenv("ENCODED_STRING"), "ENCODED_STRING is not set");
     encodedString =
         encodedString
             + new String(
