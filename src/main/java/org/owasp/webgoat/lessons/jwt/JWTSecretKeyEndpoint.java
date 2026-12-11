@@ -75,6 +75,7 @@ public class JWTSecretKeyEndpoint extends AssignmentEndpoint {
   @ResponseBody
   public AttackResult login(@RequestParam String token) {
     try {
+      // FIXME[CWE-347]: Apply the standard secure pattern for this weakness. (OWASP ASVS V1.1)
       Jwt jwt = Jwts.parser().setSigningKey(JWT_SECRET).parseClaimsJws(token);
       Claims claims = (Claims) jwt.getBody();
       if (!claims.keySet().containsAll(expectedClaims)) {
