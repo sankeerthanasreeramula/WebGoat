@@ -46,6 +46,7 @@ public class JWTHeaderJKUEndpoint extends AssignmentEndpoint {
       return failed(this).feedback("jwt-invalid-token").build();
     } else {
       try {
+        // FIXME[CWE-347]: Apply the standard secure pattern for this weakness. (OWASP ASVS V1.1)
         var decodedJWT = JWT.decode(token);
         var jku = decodedJWT.getHeaderClaim("jku");
         JwkProvider jwkProvider = new JwkProviderBuilder(new URL(jku.asString())).build();
